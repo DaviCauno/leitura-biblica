@@ -1,0 +1,919 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Plano de Leitura Mocidade Redenção</title>
+  <style>
+
+    .day-text-avatar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#googleBtn {
+  display: none;
+}
+
+    :root{
+      --gold:#C79A2E; --gold-strong:#B77F1F; --blue:#0E4F8A; --bg:#F6F7F8;
+      --card:#FFFFFF; --muted:#7B8187; --accent-shadow: 0 6px 18px rgba(14,79,138,0.08);
+      --radius:14px; --glass: rgba(255,255,255,0.6);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, #f7f8f9 0%, #eef2f5 100%);color:#1a1f24;-webkit-font-smoothing:antialiased}
+    .topbar{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;gap:12px}
+    .brand{display:flex;align-items:center;gap:18px}
+    .logo{width:64px;height:64px;border-radius:12px;background: linear-gradient(135deg,var(--gold),var(--gold-strong));
+      display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px;box-shadow: 0 6px 18px rgba(183,127,31,0.18)}
+    h1{margin:0;font-size:22px;letter-spacing:-0.02em;color:var(--blue)}
+    .subtitle{color:var(--muted);font-size:12px}
+    .container{max-width:1100px;margin:18px auto 80px;padding:20px}
+    .panel{background:var(--card);border-radius:var(--radius);padding:14px;box-shadow:var(--accent-shadow);
+      border:1px solid rgba(15,30,50,0.04)}
+    .profile-box{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background: linear-gradient(180deg, rgba(14,79,138,0.03), rgba(199,154,46,0.02));
+      border:1px solid rgba(14,79,138,0.06)}
+    .avatar-preview{width:44px;height:44px;border-radius:50%;background:#E6EEF8;display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .avatar-preview img{width:100%;height:100%;object-fit:cover}
+    .profile-controls{display:flex;flex-direction:column;gap:6px}
+    .small{font-size:12px;color:var(--muted)}
+    .file-label{cursor:pointer;font-size:12px;color:var(--blue);text-decoration:underline}
+    .days{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+    .day-row{display:grid;grid-template-columns:60px 1fr 140px;gap:12px;align-items:center;padding:18px 18px;border-radius:10px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.98), rgba(250,250,250,0.98));border:1px solid rgba(10,20,30,0.03)}
+    .left{display:flex;align-items:center;gap:12px}
+    .checkbox{width:40px;height:40px;border-radius:10px;border:2px solid #dcdcdc;display:flex;align-items:center;justify-content:center;background:white;cursor:pointer;transition:all .18s ease}
+    .checkbox.checked{background:linear-gradient(180deg,var(--blue),#1a5fa0);border-color:transparent;box-shadow:0 6px 14px rgba(14,79,138,0.12)}
+    .checkbox svg{width:18px;height:18px;fill:white;display:block;opacity:0}
+    .checkbox.checked svg{opacity:1}
+    .day-title{font-size:14px;font-weight:700;   white-space: nowrap; /* impede quebra de linha */
+;color:#111827}
+    .avatars{display:flex;gap:4px;align-items:center;margin-left: 115px; /* desloca mais para a direita */}
+    .avatars img{width:36px;height:36px;border-radius:50%;border:2px solid var(--card);box-shadow:0 6px 12px rgba(12,20,30,0.06);object-fit:cover}
+    .passage{justify-self:end;color:var(--blue);font-weight:600}
+    .actions{display:flex;gap:10px;align-items:center;justify-self:end}
+    .btn{padding:8px 12px;border-radius:10px;border:0;cursor:pointer;font-weight:700;box-shadow:0 8px 20px rgba(14,79,138,0.06)}
+    .btn-primary{background:var(--blue);color:white}
+    .btn-ghost{background:transparent;border:1px solid rgba(14,79,138,0.08);color:var(--blue)}
+    .modal-backdrop{position:fixed;inset:0;background:rgba(6,10,20,0.45);display:none;align-items:center;justify-content:center;z-index:40;padding:20px}
+    .modal{width:100%;max-width:920px;background:linear-gradient(180deg, rgba(255,255,255,0.96), var(--card));border-radius:12px;padding:18px;box-shadow:0 18px 60px rgba(14,79,138,0.28);display:flex;flex-direction:column;height:80vh}
+    .modal-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:6px;border-bottom:1px solid rgba(10,20,30,0.04)}
+    .modal-body{flex:1;display:flex;gap:12px;padding-top:14px;overflow:hidden}
+    .chat{flex:1;background:linear-gradient(180deg,#fff,#fbfdff);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:12px;overflow:auto}
+    .participants{width:240px;min-width:180px;border-left:1px solid rgba(10,20,30,0.04);padding-left:12px}
+    .message{display:flex;gap:10px;align-items:flex-start}
+    .message .bubble{background:var(--glass);padding:10px 12px;border-radius:10px;max-width:78%;box-shadow:0 6px 18px rgba(15,30,50,0.04)}
+    .message.me .bubble{background:linear-gradient(180deg,var(--blue),#0b3a66);color:white;margin-left:auto;border-bottom-right-radius:4px}
+    .message .meta{font-size:12px;color:var(--muted);margin-bottom:6px}
+    .chat-input{display:flex;gap:8px;padding-top:8px;border-top:1px solid rgba(10,20,30,0.04)}
+    .chat-input input[type="text"]{flex:1;padding:12px;border-radius:10px;border:1px solid rgba(10,20,30,0.06);outline:none}
+    .chat-input button{padding:10px 14px;border-radius:10px;border:0;background:var(--gold);color:white;font-weight:700;cursor:pointer}
+    .auth-area{display:flex;gap:10px;align-items:center}
+    .email-auth{display:flex;gap:8px;align-items:center}
+    @media (max-width:900px){
+      .day-row{grid-template-columns:56px 1fr;grid-template-rows: auto auto;gap:10px}
+      .passage{grid-column:1/-1;justify-self:start}
+      .actions{grid-column:2/-1;justify-self:start}
+      .participants{
+    display:block; /* ou flex */
+    width: 100%; /* ocupar toda a largura no mobile */
+    border-left: none;
+    border-top: 1px solid rgba(10,20,30,0.04);
+    padding-left: 0;
+    padding-top: 12px;
+  }
+      .modal{height:84vh}
+    }
+  
+  /* --- Responsividade reforçada --- */
+  /* Garantir que o topo quebre e os elementos não forcem overflow */
+  .topbar{flex-wrap:wrap;align-items:flex-start}
+  .brand{min-width:0}
+  .profile-box{min-width:0;max-width:480px}
+
+  @media (max-width:1100px){
+    .container{padding:16px}
+    .logo{width:56px;height:56px}
+  }
+
+  @media (max-width:900px){
+    .topbar{flex-direction:column;align-items:stretch;gap:12px;padding:12px}
+    .brand{display:flex;align-items:center;gap:12px;width:100%}
+    .profile-box{width:100%!important;min-width:0!important;max-width:100%!important;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:10px}
+    .profile-controls{flex:1;min-width:0}
+    .avatar-preview{flex:0 0 auto}
+    .profile-box .small{max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .day-row{grid-template-columns:56px 1fr;grid-template-rows:auto auto;gap:8px;padding:12px}
+    .passage{grid-column:1/-1;justify-self:start}
+    .actions{grid-column:2/-1;justify-self:start}
+   
+
+
+  @media (max-width:600px){
+    .brand{gap:10px}
+    .logo{width:48px;height:48px;font-size:15px}
+    h1{font-size:18px}
+    .subtitle{font-size:12px}
+    .profile-box{flex-direction:column;align-items:flex-start;gap:8px;padding:10px}
+    .profile-controls{width:100%}
+    .email-auth{flex-wrap:wrap;gap:6px}
+    .day-row{grid-template-columns:44px 1fr;grid-template-rows:auto auto;gap:8px;padding:10px;border-radius:8px}
+    .checkbox{width:44px;height:44px;border-radius:8px}
+    .avatars img{width:28px;height:28px}
+    .day-title{font-size:16px}
+    .passage{font-size:13px}
+    .btn{padding:6px 10px;font-size:14px}
+    .container{margin:12px auto 60px;padding:12px}
+    .modal{padding:12px;height:84vh;border-radius:10px}
+    .modal-body{flex-direction:column}
+    .chat{max-height:40vh}
+  }
+
+  /* Melhor comportamento quando houver imagens/avatar muito grandes */
+  .avatar-preview img, .avatars img, .participants img{object-fit:cover;display:block}
+
+
+  /* Correção para passagem (versículo) caber dentro da caixa */
+  .passage {
+    white-space: normal !important;
+    overflow-wrap: break-word;
+    max-width: 100%;
+  }
+  .day-row {
+    align-items: flex-start !important;
+  }
+  .day-row > div {
+    min-width: 0;
+  }
+
+
+  /* Melhorias no layout das linhas de dias */
+  .day-row {
+    grid-template-columns: 60px 1fr auto !important;
+    align-items: center;
+  }
+  .passage {
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+    max-width: 180px;
+    font-weight: 600;
+    color: var(--blue);
+    text-align: right;
+  }
+
+  /* Em telas menores, reorganizar para não cortar o versículo */
+  @media (max-width: 900px) {
+    .day-row {
+      grid-template-columns: 56px 1fr !important;
+      grid-template-rows: auto auto auto;
+      align-items: flex-start !important;
+    }
+    .passage {
+      grid-column: 1/-1;
+      text-align: left;
+      margin-top: 4px;
+      max-width: 100% !important;
+    }
+    .actions {
+      grid-column: 1/-1;
+      margin-top: 4px;
+    }
+  }
+
+
+/* Correção para passagem caber no mobile */
+@media (max-width: 900px) {
+  .day-row {
+    grid-template-columns: 56px 1fr !important;
+    grid-template-rows: auto auto auto;
+    align-items: flex-start !important;
+  }
+  .passage {
+    grid-column: 1/-1;
+    text-align: left;
+    margin-top: 4px;
+    max-width: 100% !important;
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+  }
+  .actions {
+    grid-column: 1/-1;
+    margin-top: 4px;
+  }
+}
+
+
+.day-title {
+  text-align: center;
+}
+.avatars {
+  display: flex;
+  gap: 4px;
+}
+
+
+/* --- Correções de centralização --- */
+.day-row .center-content {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-self: center;
+}
+.avatars {
+  margin-left: 0 !important;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+
+/* --- Afastar título e avatares do botão de check --- */
+.day-row .center-content {
+  padding-left: 60px; /* ajuste de espaçamento */
+}
+.day-row .day-title {
+  margin: 0;
+}
+
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo" style="background:none;box-shadow:none;"><img src="imagem/logo.jpg" alt="Logo" style="width:100%;height:100%;object-fit:contain;border-radius:12px;"></div>
+      <div>
+        <h1>Plano de Leitura Mocidade Redenção</h1>
+        <div class="subtitle">2 capítulos por dia • de Mateus à Apocalipse</div>
+      </div>
+    </div>
+
+    <div class="profile-box panel">
+      <div class="avatar-preview" id="avatarPreview">
+        <img id="avatarImg" src="" alt="avatar" style="display:none">
+        <div id="avatarInitial" style="font-weight:700;color:white;font-size:16px;"></div>
+      </div>
+
+      <div class="profile-controls" style="flex:1">
+        <input id="profileName" type="text" placeholder="Seu nome (ex. Pedro, Davi, Isabela)" />
+        <div style="display:flex;gap:8px;align-items:center;">
+          <label class="file-label" id="uploadLabel">Alterar foto</label>
+          <input id="avatarFile" type="file" accept="image/*" style="display:none" />
+          <div class="small" style="margin-left:auto" id="profileStatus">Não autenticado</div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+        <div class="auth-area" id="authArea">
+
+          <button class="btn btn-ghost" id="toggleEmailBtn">Entrar / Cadastrar (email)</button>
+        </div>
+        <div class="email-auth" id="emailAuth" style="display:none">
+          <input id="emailInput" type="email" placeholder="email" style="padding:8px;border-radius:8px;border:1px solid rgba(0,0,0,0.06)">
+          <input id="pwdInput" type="password" placeholder="senha" style="padding:8px;border-radius:8px;border:1px solid rgba(0,0,0,0.06)">
+          <button class="btn btn-primary" id="emailSignInBtn">Entrar</button>
+          <button class="btn" id="emailSignUpBtn" style="background:var(--gold);color:white">Cadastrar</button>
+        </div>
+
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-ghost" id="logoutBtn" style="display:none">Sair</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="panel">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:16px">
+        <div style="display:flex;flex-direction:column">
+          <strong style="font-size:16px;color:var(--muted)">Plano de leitura</strong>
+        
+        </div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <!-- extras -->
+        </div>
+      </div>
+
+      <div class="days" id="daysList">
+        <!-- rows populadas por JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <div id="modalTitle" style="font-weight:800;font-size:14px;color:var(--blue)">Day — passagem</div>
+          <div id="modalSubtitle" style="font-size:13px;color:var(--muted)">Anotações da comunidade</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="btn btn-ghost" id="closeModal">Fechar</button>
+          <button class="btn" id="markAsReadModal" style="background:var(--gold);color:white">Marcar como lido</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div style="flex:1;display:flex;flex-direction:column">
+          <div class="chat" id="chatList" aria-live="polite">
+            <!-- messages -->
+          </div>
+
+          <div class="chat-input">
+            <input id="messageInput" type="text" placeholder="Escreva uma anotação..." />
+            <button id="sendMsg">Enviar</button>
+          </div>
+        </div>
+
+        <aside class="participants">
+          <h4 style="margin-top:0">Participantes</h4>
+          <div id="participantList" style="display:flex;flex-direction:column;gap:8px"></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase + App logic -->
+  <script type="module">
+    // Firebase imports v10
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import {
+      getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged,
+      signOut, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile
+    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import {
+      getFirestore, collection, doc, setDoc, getDoc, getDocs,
+      onSnapshot, updateDoc, arrayUnion, arrayRemove, addDoc,
+      query, orderBy, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    // ----- Sua config do Firebase -----
+    const firebaseConfig = {
+      apiKey: "AIzaSyCaNxTYINqF1RO7THhUC4LnhIppOGrFByo",
+      authDomain: "plano-leitura-ibr.firebaseapp.com",
+      projectId: "plano-leitura-ibr",
+      storageBucket: "plano-leitura-ibr.firebasestorage.app",
+      messagingSenderId: "162753394181",
+      appId: "1:162753394181:web:b09743224286dab4d8ce6c",
+      measurementId: "G-4JF6T4E891"
+    };
+
+
+    
+    // inicializa
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // ----- UI shortcuts -----
+    const qs = s => document.querySelector(s);
+    const daysListEl = qs('#daysList');
+    const avatarImgEl = qs('#avatarImg');
+    const avatarInitialEl = qs('#avatarInitial');
+    const profileNameEl = qs('#profileName');
+    const avatarFileEl = qs('#avatarFile');
+    const avatarPreviewEl = qs('#avatarPreview');
+    const uploadLabel = qs('#uploadLabel');
+    const profileStatusEl = qs('#profileStatus');
+
+    const googleBtn = qs('#googleBtn');
+    const logoutBtn = qs('#logoutBtn');
+    const toggleEmailBtn = qs('#toggleEmailBtn');
+    const emailAuthEl = qs('#emailAuth');
+    const emailSignInBtn = qs('#emailSignInBtn');
+    const emailSignUpBtn = qs('#emailSignUpBtn');
+    const emailInput = qs('#emailInput');
+    const pwdInput = qs('#pwdInput');
+
+    const backdrop = qs('#modalBackdrop');
+    const chatList = qs('#chatList');
+    const participantList = qs('#participantList');
+    const modalTitle = qs('#modalTitle');
+    const modalSubtitle = qs('#modalSubtitle');
+    const msgInput = qs('#messageInput');
+    const sendBtn = qs('#sendMsg');
+    const closeModalBtn = qs('#closeModal');
+    const markAsReadModalBtn = qs('#markAsReadModal');
+
+    // ----- Initial days (structure created on first run) -----
+    const initialDays = [
+  { id: 'day1', title: 'Mateus 1-2', passage: 'Mateus 1-2' },
+  { id: 'day2', title: 'Mateus 3-4', passage: 'Mateus 3-4' },
+  { id: 'day3', title: 'Mateus 5-6', passage: 'Mateus 5-6' },
+  { id: 'day4', title: 'Mateus 7-8', passage: 'Mateus 7-8' },
+  { id: 'day5', title: 'Mateus 9-10', passage: 'Mateus 9-10' },
+  { id: 'day6', title: 'Mateus 11-12', passage: 'Mateus 11-12' },
+  { id: 'day7', title: 'Mateus 13-14', passage: 'Mateus 13-14' },
+  { id: 'day8', title: 'Mateus 15-16', passage: 'Mateus 15-16' },
+  { id: 'day9', title: 'Mateus 17-18', passage: 'Mateus 17-18' },
+  { id: 'day10', title: 'Mateus 19-20', passage: 'Mateus 19-20' },
+  { id: 'day11', title: 'Mateus 21-22', passage: 'Mateus 21-22' },
+  { id: 'day12', title: 'Mateus 23-24', passage: 'Mateus 23-24' },
+  { id: 'day13', title: 'Mateus 25-26', passage: 'Mateus 25-26' },
+  { id: 'day14', title: 'Mateus 27-28', passage: 'Mateus 27-28' },
+  { id: 'day15', title: 'Marcos 1-2', passage: 'Marcos 1-2' },
+  { id: 'day16', title: 'Marcos 3-4', passage: 'Marcos 3-4' },
+  { id: 'day17', title: 'Marcos 5-6', passage: 'Marcos 5-6' },
+  { id: 'day18', title: 'Marcos 7-8', passage: 'Marcos 7-8' },
+  { id: 'day19', title: 'Marcos 9-10', passage: 'Marcos 9-10' },
+  { id: 'day20', title: 'Marcos 11-12', passage: 'Marcos 11-12' },
+  { id: 'day21', title: 'Marcos 13-14', passage: 'Marcos 13-14' },
+  { id: 'day22', title: 'Marcos 15-16', passage: 'Marcos 15-16' },
+  { id: 'day23', title: 'Lucas 1-2', passage: 'Lucas 1-2' },
+  { id: 'day24', title: 'Lucas 3-4', passage: 'Lucas 3-4' },
+  { id: 'day25', title: 'Lucas 5-6', passage: 'Lucas 5-6' },
+  { id: 'day26', title: 'Lucas 7-8', passage: 'Lucas 7-8' },
+  { id: 'day27', title: 'Lucas 9-10', passage: 'Lucas 9-10' },
+  { id: 'day28', title: 'Lucas 11-12', passage: 'Lucas 11-12' },
+  { id: 'day29', title: 'Lucas 13-14', passage: 'Lucas 13-14' },
+  { id: 'day30', title: 'Lucas 15-16', passage: 'Lucas 15-16' },
+  { id: 'day31', title: 'Lucas 17-18', passage: 'Lucas 17-18' },
+  { id: 'day32', title: 'Lucas 19-20', passage: 'Lucas 19-20' },
+  { id: 'day33', title: 'Lucas 21-22', passage: 'Lucas 21-22' },
+  { id: 'day34', title: 'Lucas 23-24', passage: 'Lucas 23-24' },
+  { id: 'day35', title: 'João 1-2', passage: 'João 1-2' },
+  { id: 'day36', title: 'João 3-4', passage: 'João 3-4' },
+  { id: 'day37', title: 'João 5-6', passage: 'João 5-6' },
+  { id: 'day38', title: 'João 7-8', passage: 'João 7-8' },
+  { id: 'day39', title: 'João 9-10', passage: 'João 9-10' },
+  { id: 'day40', title: 'João 11-12', passage: 'João 11-12' },
+  { id: 'day41', title: 'João 13-14', passage: 'João 13-14' },
+  { id: 'day42', title: 'João 15-16', passage: 'João 15-16' },
+  { id: 'day43', title: 'João 17-18', passage: 'João 17-18' },
+  { id: 'day44', title: 'João 19-20', passage: 'João 19-20' },
+  { id: 'day45', title: 'João 21', passage: 'João 21' },
+  { id: 'day46', title: 'Atos 1-2', passage: 'Atos 1-2' },
+  { id: 'day47', title: 'Atos 3-4', passage: 'Atos 3-4' },
+  { id: 'day48', title: 'Atos 5-6', passage: 'Atos 5-6' },
+  { id: 'day49', title: 'Atos 7-8', passage: 'Atos 7-8' },
+  { id: 'day50', title: 'Atos 9-10', passage: 'Atos 9-10' },
+  { id: 'day51', title: 'Atos 11-12', passage: 'Atos 11-12' },
+  { id: 'day52', title: 'Atos 13-14', passage: 'Atos 13-14' },
+  { id: 'day53', title: 'Atos 15-16', passage: 'Atos 15-16' },
+  { id: 'day54', title: 'Atos 17-18', passage: 'Atos 17-18' },
+  { id: 'day55', title: 'Atos 19-20', passage: 'Atos 19-20' },
+  { id: 'day56', title: 'Atos 21-22', passage: 'Atos 21-22' },
+  { id: 'day57', title: 'Atos 23-24', passage: 'Atos 23-24' },
+  { id: 'day58', title: 'Atos 25-26', passage: 'Atos 25-26' },
+  { id: 'day59', title: 'Atos 27-28', passage: 'Atos 27-28' },
+  { id: 'day60', title: 'Romanos 1-2', passage: 'Romanos 1-2' },
+  { id: 'day61', title: 'Romanos 3-4', passage: 'Romanos 3-4' },
+  { id: 'day62', title: 'Romanos 5-6', passage: 'Romanos 5-6' },
+  { id: 'day63', title: 'Romanos 7-8', passage: 'Romanos 7-8' },
+  { id: 'day64', title: 'Romanos 9-10', passage: 'Romanos 9-10' },
+  { id: 'day65', title: 'Romanos 11-12', passage: 'Romanos 11-12' },
+  { id: 'day66', title: 'Romanos 13-14', passage: 'Romanos 13-14' },
+  { id: 'day67', title: 'Romanos 15-16', passage: 'Romanos 15-16' },
+  { id: 'day68', title: '1 Coríntios 1-2', passage: '1 Coríntios 1-2' },
+  { id: 'day69', title: '1 Coríntios 3-4', passage: '1 Coríntios 3-4' },
+  { id: 'day70', title: '1 Coríntios 5-6', passage: '1 Coríntios 5-6' },
+  { id: 'day71', title: '1 Coríntios 7-8', passage: '1 Coríntios 7-8' },
+  { id: 'day72', title: '1 Coríntios 9-10', passage: '1 Coríntios 9-10' },
+  { id: 'day73', title: '1 Coríntios 11-12', passage: '1 Coríntios 11-12' },
+  { id: 'day74', title: '1 Coríntios 13-14', passage: '1 Coríntios 13-14' },
+  { id: 'day75', title: '1 Coríntios 15-16', passage: '1 Coríntios 15-16' },
+  { id: 'day76', title: '2 Coríntios 1-2', passage: '2 Coríntios 1-2' },
+  { id: 'day77', title: '2 Coríntios 3-4', passage: '2 Coríntios 3-4' },
+  { id: 'day78', title: '2 Coríntios 5-6', passage: '2 Coríntios 5-6' },
+  { id: 'day79', title: '2 Coríntios 7-8', passage: '2 Coríntios 7-8' },
+  { id: 'day80', title: '2 Coríntios 9-10', passage: '2 Coríntios 9-10' },
+  { id: 'day81', title: '2 Coríntios 11-12', passage: '2 Coríntios 11-12' },
+  { id: 'day82', title: '2 Coríntios 13', passage: '2 Coríntios 13' },
+  { id: 'day83', title: 'Gálatas 1-2', passage: 'Gálatas 1-2' },
+  { id: 'day84', title: 'Gálatas 3-4', passage: 'Gálatas 3-4' },
+  { id: 'day85', title: 'Gálatas 5-6', passage: 'Gálatas 5-6' },
+  { id: 'day86', title: 'Efésios 1-2', passage: 'Efésios 1-2' },
+  { id: 'day87', title: 'Efésios 3-4', passage: 'Efésios 3-4' },
+  { id: 'day88', title: 'Efésios 5-6', passage: 'Efésios 5-6' },
+  { id: 'day89', title: 'Filipenses 1-2', passage: 'Filipenses 1-2' },
+  { id: 'day90', title: 'Filipenses 3-4', passage: 'Filipenses 3-4' },
+  { id: 'day91', title: 'Colossenses 1-2', passage: 'Colossenses 1-2' },
+  { id: 'day92', title: 'Colossenses 3-4', passage: 'Colossenses 3-4' },
+  { id: 'day93', title: '1 Tessalonicenses 1-2', passage: '1 Tessalonicenses 1-2' },
+  { id: 'day94', title: '1 Tessalonicenses 3-4', passage: '1 Tessalonicenses 3-4' },
+  { id: 'day95', title: '1 Tessalonicenses 5', passage: '1 Tessalonicenses 5' },
+  { id: 'day96', title: '2 Tessalonicenses 1-2', passage: '2 Tessalonicenses 1-2' },
+  { id: 'day97', title: '2 Tessalonicenses 3', passage: '2 Tessalonicenses 3' },
+  { id: 'day98', title: '1 Timóteo 1-2', passage: '1 Timóteo 1-2' },
+  { id: 'day99', title: '1 Timóteo 3-4', passage: '1 Timóteo 3-4' },
+  { id: 'day100', title: '1 Timóteo 5-6', passage: '1 Timóteo 5-6' },
+  { id: 'day101', title: '2 Timóteo 1-2', passage: '2 Timóteo 1-2' },
+  { id: 'day102', title: '2 Timóteo 3-4', passage: '2 Timóteo 3-4' },
+  { id: 'day103', title: 'Tito 1-2', passage: 'Tito 1-2' },
+  { id: 'day104', title: 'Tito 3', passage: 'Tito 3' },
+  { id: 'day105', title: 'Filemom 1', passage: 'Filemom 1' },
+  { id: 'day106', title: 'Hebreus 1-2', passage: 'Hebreus 1-2' },
+  { id: 'day107', title: 'Hebreus 3-4', passage: 'Hebreus 3-4' },
+  { id: 'day108', title: 'Hebreus 5-6', passage: 'Hebreus 5-6' },
+  { id: 'day109', title: 'Hebreus 7-8', passage: 'Hebreus 7-8' },
+  { id: 'day110', title: 'Hebreus 9-10', passage: 'Hebreus 9-10' },
+  { id: 'day111', title: 'Hebreus 11-12', passage: 'Hebreus 11-12' },
+  { id: 'day112', title: 'Hebreus 13', passage: 'Hebreus 13' },
+  { id: 'day113', title: 'Tiago 1-2', passage: 'Tiago 1-2' },
+  { id: 'day114', title: 'Tiago 3-4', passage: 'Tiago 3-4' },
+  { id: 'day115', title: 'Tiago 5', passage: 'Tiago 5' },
+  { id: 'day116', title: '1 Pedro 1-2', passage: '1 Pedro 1-2' },
+  { id: 'day117', title: '1 Pedro 3-4', passage: '1 Pedro 3-4' },
+  { id: 'day118', title: '1 Pedro 5', passage: '1 Pedro 5' },
+  { id: 'day119', title: '2 Pedro 1-2', passage: '2 Pedro 1-2' },
+  { id: 'day120', title: '2 Pedro 3', passage: '2 Pedro 3' },
+  { id: 'day121', title: '1 João 1-2', passage: '1 João 1-2' },
+  { id: 'day122', title: '1 João 3-4', passage: '1 João 3-4' },
+  { id: 'day123', title: '1 João 5', passage: '1 João 5' },
+  { id: 'day124', title: '2 João 1', passage: '2 João 1' },
+  { id: 'day125', title: '3 João 1', passage: '3 João 1' },
+  { id: 'day126', title: 'Judas 1', passage: 'Judas 1' },
+  { id: 'day127', title: 'Apocalipse 1-2', passage: 'Apocalipse 1-2' },
+  { id: 'day128', title: 'Apocalipse 3-4', passage: 'Apocalipse 3-4' },
+  { id: 'day129', title: 'Apocalipse 5-6', passage: 'Apocalipse 5-6' },
+  { id: 'day130', title: 'Apocalipse 7-8', passage: 'Apocalipse 7-8' },
+  { id: 'day131', title: 'Apocalipse 9-10', passage: 'Apocalipse 9-10' },
+  { id: 'day132', title: 'Apocalipse 11-12', passage: 'Apocalipse 11-12' },
+  { id: 'day133', title: 'Apocalipse 13-14', passage: 'Apocalipse 13-14' },
+  { id: 'day134', title: 'Apocalipse 15-16', passage: 'Apocalipse 15-16' },
+  { id: 'day135', title: 'Apocalipse 17-18', passage: 'Apocalipse 17-18' },
+  { id: 'day136', title: 'Apocalipse 19-20', passage: 'Apocalipse 19-20' },
+  { id: 'day137', title: 'Apocalipse 21-22', passage: 'Apocalipse 21-22' }
+];
+
+    // app state
+    let currentUser = null;
+    let daysSnapshotUnsub = null;
+    let messagesUnsub = null;
+    let stateDays = {}; // cache for rendering
+    let activeDayId = null;
+
+    // ----- Auth flows -----
+    const provider = new GoogleAuthProvider();
+    googleBtn.addEventListener('click', async () => {
+      try { await signInWithPopup(auth, provider); }
+      catch (err) { console.error('Google sign-in error', err); alert('Erro no login Google: ' + err.message); }
+    });
+
+    toggleEmailBtn.addEventListener('click', ()=> {
+      emailAuthEl.style.display = emailAuthEl.style.display === 'none' ? 'flex' : 'none';
+    });
+
+    emailSignUpBtn.addEventListener('click', async () => {
+      const email = emailInput.value.trim(); const pwd = pwdInput.value;
+      if (!email || !pwd) return alert('Informe email e senha');
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, email, pwd);
+        // optionally set displayName later via profile input
+        console.log('Usuário criado', cred.user.uid);
+      } catch(err){ console.error(err); alert('Erro ao cadastrar: ' + err.message); }
+    });
+
+    emailSignInBtn.addEventListener('click', async () => {
+      const email = emailInput.value.trim(); const pwd = pwdInput.value;
+      if (!email || !pwd) return alert('Informe email e senha');
+      try { await signInWithEmailAndPassword(auth, email, pwd); }
+      catch(err){ console.error(err); alert('Erro ao entrar: ' + err.message); }
+    });
+
+    logoutBtn.addEventListener('click', async ()=> {
+      await signOut(auth);
+    });
+
+    // observe auth state
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      if (user){
+        profileStatusEl.textContent = `Autenticado • ${user.email || user.displayName}`;
+        logoutBtn.style.display = 'inline-block';
+        document.getElementById('authArea').style.display = 'none';
+        emailAuthEl.style.display = 'none';
+        // ensure user profile doc exists
+        await ensureUserDoc(user);
+        // create days if needed
+        await ensureDaysExist();
+        // start listening to dias
+        startDaysListener();
+        // load user profile into UI
+        await loadUserProfileToUI(user);
+      } else {
+        profileStatusEl.textContent = 'Não autenticado';
+        logoutBtn.style.display = 'none';
+        document.getElementById('authArea').style.display = 'flex';
+        // stop listeners
+        stopDaysListener();
+        clearUI();
+      }
+    });
+
+    // ----- Firestore helpers -----
+    async function ensureDaysExist(){
+      // check if any docs in 'dias'
+      const col = collection(db, 'dias');
+      const docsSnap = await getDocs(col);
+      if (!docsSnap.empty) return;
+      // create initial days
+      const batchPromises = initialDays.map(d => {
+        const dref = doc(db, 'dias', d.id);
+        return setDoc(dref, { id: d.id, title: d.title, passage: d.passage, checkedBy: [] });
+      });
+      await Promise.all(batchPromises);
+      console.log('Dias iniciais criados');
+    }
+
+    async function ensureUserDoc(user){
+      const uref = doc(db, 'users', user.uid);
+      const udoc = await getDoc(uref);
+      if (!udoc.exists()){
+        // create with displayName/photoURL if available
+        await setDoc(uref, {
+          name: user.displayName || '',
+          avatar: user.photoURL || null,
+          email: user.email || null
+        });
+      }
+    }
+
+    // ----- Days listening & rendering -----
+    function startDaysListener(){
+      if (daysSnapshotUnsub) return;
+      const diasCol = collection(db, 'dias');
+      daysSnapshotUnsub = onSnapshot(diasCol, snap => {
+        stateDays = {};
+        snap.forEach(docSnap => {
+          stateDays[docSnap.id] = docSnap.data();
+        });
+        renderDays();
+        // if modal open for active day, re-render it
+        if (activeDayId) renderModal(activeDayId);
+      }, err => console.error('dias onSnapshot err', err));
+    }
+
+    function stopDaysListener(){
+      if (daysSnapshotUnsub) { daysSnapshotUnsub(); daysSnapshotUnsub = null; }
+      if (messagesUnsub) { messagesUnsub(); messagesUnsub = null; }
+      daysListEl.innerHTML = '';
+    }
+
+    function clearUI(){
+      daysListEl.innerHTML = '';
+      chatList.innerHTML = '';
+      participantList.innerHTML = '';
+      avatarImgEl.style.display = 'none';
+      avatarInitialEl.style.display = 'block';
+      avatarInitialEl.textContent = 'U';
+      profileNameEl.value = '';
+    }
+
+    function renderDays(){
+      daysListEl.innerHTML = '';
+const days = Object.values(stateDays).sort((a, b) => {
+  const numA = parseInt(a.id.replace('day',''), 10);
+  const numB = parseInt(b.id.replace('day',''), 10);
+  return numA - numB;
+});
+      days.forEach(d => {
+        const checked = Array.isArray(d.checkedBy) && currentUser && d.checkedBy.includes(currentUser.uid);
+        const row = document.createElement('div');
+        row.className = 'day-row';
+        row.innerHTML = `
+          <div class="left">
+            <div class="checkbox ${checked ? 'checked' : ''}" data-day="${d.id}" title="Marcar como lido">
+              <svg viewBox="0 0 24 24"><path d="M20.285 6.709a1 1 0 0 0-1.414-1.418l-9.192 9.2-4.192-4.193A1 1 0 0 0 4 11.293l4.9 4.9a1 1 0 0 0 1.415 0l9.97-9.971z"/></svg>
+            </div>
+            <div class="center-content" style="display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;width:100%;justify-self:center;">
+              <div class="day-title">${escapeHtml(d.title)}</div>
+              <div class="avatars" id="avatars-${d.id}"></div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-self:end;gap:12px">
+            <div class="actions">
+              <button class="btn btn-primary" data-open="${d.id}">Abrir</button>
+            </div>
+          </div>
+        `;
+        // attach checkbox click
+        row.querySelector('.checkbox').addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (!currentUser) return alert('Faça login para marcar como lido.');
+          toggleCheck(d.id);
+        });
+        // open modal
+        row.querySelector('[data-open]').addEventListener('click', ()=> openModal(d.id));
+        row.querySelector('.day-title').addEventListener('click', ()=> openModal(d.id));
+
+        // render avatars (need to fetch user docs for ids)
+        const avatarsEl = row.querySelector(`#avatars-${d.id}`);
+        if (d.checkedBy && d.checkedBy.length > 0) {
+          // limit first 5
+          const ids = d.checkedBy.slice(0,4);
+          // fetch user docs in parallel
+          Promise.all(ids.map(uid => getDoc(doc(db, 'users', uid)).then(s=> s.exists() ? s.data() : {name:'Usuário', avatar:null} )))
+            .then(users => {
+              avatarsEl.innerHTML = users.map(u => `<img src="${u.avatar || generateInitialAvatar(u.name||'U')}" title="${escapeHtml(u.name||'')}" alt="${escapeHtml(u.name||'')}">`).join('');
+            }).catch(err=> console.error('fetch users for avatars', err));
+        }
+
+        daysListEl.appendChild(row);
+      });
+    }
+
+    // ----- toggle check logic (store uids in checkedBy) -----
+    async function toggleCheck(dayId){
+      const dref = doc(db,'dias',dayId);
+      const docSnap = await getDoc(dref);
+      if (!docSnap.exists()) return console.warn('dia inexistente', dayId);
+      const data = docSnap.data();
+      const arr = Array.isArray(data.checkedBy) ? data.checkedBy : [];
+      const has = arr.includes(currentUser.uid);
+      try {
+        if (has) {
+          await updateDoc(dref, { checkedBy: arrayRemove(currentUser.uid) });
+        } else {
+          await updateDoc(dref, { checkedBy: arrayUnion(currentUser.uid) });
+        }
+      } catch(err){ console.error('toggleCheck error', err); alert('Erro ao atualizar marcação: ' + err.message); }
+    }
+
+    // ----- Modal & messages -----
+    function openModal(dayId){
+      activeDayId = dayId;
+      renderModal(dayId);
+      backdrop.style.display = 'flex';
+      backdrop.setAttribute('aria-hidden','false');
+      // listen messages for this day
+      startMessagesListener(dayId);
+    }
+    function closeModal(){
+      activeDayId = null;
+      backdrop.style.display = 'none';
+      backdrop.setAttribute('aria-hidden','true');
+      if (messagesUnsub) { messagesUnsub(); messagesUnsub = null; }
+    }
+    closeModalBtn.addEventListener('click', closeModal);
+    backdrop.addEventListener('click', (e)=> { if (e.target === backdrop) closeModal(); });
+
+    function renderModal(dayId){
+      const day = stateDays[dayId];
+      if (!day) return;
+      modalTitle.textContent = `${day.title} — ${day.passage}`;
+      modalSubtitle.textContent = `Anotações`;
+      // messages list is populated by message listener (re-render there)
+      // participants
+      renderParticipants(day);
+    }
+
+    async function renderParticipants(day){
+      participantList.innerHTML = '';
+      const ids = Array.isArray(day.checkedBy) ? day.checkedBy : [];
+      if (ids.length === 0) { participantList.innerHTML = '<div class="small">Ninguém marcou este dia ainda</div>'; return; }
+      const users = await Promise.all(ids.map(uid => getDoc(doc(db,'users',uid)).then(s => s.exists() ? s.data() : {name:'Usuário', avatar:null} )));
+      users.forEach(u => {
+        const pDiv = document.createElement('div');
+        pDiv.style.display='flex'; pDiv.style.gap='8px'; pDiv.style.alignItems='center';
+        pDiv.innerHTML = `<div style="width:40px;height:40px;border-radius:50%;overflow:hidden"><img src="${u.avatar || generateInitialAvatar(u.name||'U')}" style="width:100%;height:100%;object-fit:cover"></div><div style="font-weight:700">${escapeHtml(u.name||'Usuário')}</div>`;
+        participantList.appendChild(pDiv);
+      });
+    }
+
+    function startMessagesListener(dayId){
+      if (messagesUnsub) { messagesUnsub(); messagesUnsub = null; }
+      const msgsCol = collection(db, 'dias', dayId, 'messages');
+      const q = query(msgsCol, orderBy('ts', 'asc'));
+      messagesUnsub = onSnapshot(q, snap => {
+        chatList.innerHTML = '';
+        const msgs = [];
+        snap.forEach(s => msgs.push({ id: s.id, ...s.data() }));
+        msgs.forEach(m => {
+          const isMe = currentUser && m.authorId === currentUser.uid;
+          const msgEl = document.createElement('div');
+          msgEl.className = 'message' + (isMe ? ' me' : '');
+          msgEl.innerHTML = `
+            <div style="width:44px;height:44px;border-radius:50%;overflow:hidden;background:#eee;flex-shrink:0">
+              <img src="${m.avatar || generateInitialAvatar(m.authorName||'U')}" alt="${escapeHtml(m.authorName||'')}" style="width:100%;height:100%;object-fit:cover">
+            </div>
+            <div style="display:flex;flex-direction:column;flex:1">
+              <div class="bubble">
+                <div class="meta" style="margin-bottom:6px">${escapeHtml(m.authorName||'')} • ${m.ts ? new Date(m.ts.seconds ? m.ts.seconds*1000 : m.ts).toLocaleString() : ''}</div>
+                <div>${escapeHtml(m.text)}</div>
+              </div>
+            </div>
+          `;
+          chatList.appendChild(msgEl);
+        });
+        setTimeout(()=> chatList.scrollTop = chatList.scrollHeight, 60);
+      }, err => console.error('messages onSnapshot err', err));
+    }
+
+    sendBtn.addEventListener('click', sendMessage);
+    msgInput.addEventListener('keypress', (e)=> { if (e.key === 'Enter') sendMessage(); });
+
+    async function sendMessage(){
+      const txt = msgInput.value.trim();
+      if (!txt) return;
+      if (!currentUser) return alert('Faça login para enviar mensagens.');
+      if (!activeDayId) return;
+      try {
+        await addDoc(collection(db,'dias',activeDayId,'messages'), {
+          authorId: currentUser.uid,
+          authorName: (await getUserName(currentUser.uid)) || currentUser.displayName || 'Usuário',
+          avatar: (await getUserAvatar(currentUser.uid)) || currentUser.photoURL || null,
+          text: txt,
+          ts: serverTimestamp()
+        });
+        msgInput.value = '';
+      } catch(err){ console.error('sendMessage err', err); alert('Erro ao enviar mensagem: ' + err.message); }
+    }
+
+    markAsReadModalBtn.addEventListener('click', async ()=> {
+      if (!currentUser) return alert('Faça login para marcar como lido.');
+      if (!activeDayId) return;
+      await toggleCheck(activeDayId);
+    });
+
+    // ----- Profile update (name/avatar) -----
+    profileNameEl.addEventListener('input', debounce(async (e) => {
+      const value = e.target.value.trim();
+      if (!currentUser) { profileNameEl.value = value; return; }
+      try {
+        // update users doc and auth profile
+        await setDoc(doc(db,'users',currentUser.uid), { name: value }, { merge:true });
+        try { await updateProfile(currentUser, { displayName: value }); } catch(e){ /* not critical */ }
+      } catch(err){ console.error('update name err', err); }
+    }, 700));
+
+    uploadLabel.addEventListener('click', ()=> avatarFileEl.click());
+    avatarFileEl.addEventListener('change', async (e)=> {
+      const f = e.target.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = async function(ev){
+        const dataUrl = ev.target.result;
+        // save to users doc and try to update auth profile
+        if (currentUser){
+          await setDoc(doc(db,'users',currentUser.uid), { avatar: dataUrl }, { merge:true });
+          try { await updateProfile(currentUser, { photoURL: dataUrl }); } catch(e){ /* ignore */ }
+          await loadUserProfileToUI(currentUser);
+        } else {
+          // if not logged, just preview
+          avatarImgEl.src = dataUrl; avatarImgEl.style.display='block'; avatarInitialEl.style.display='none';
+        }
+      };
+      reader.readAsDataURL(f);
+    });
+
+    async function loadUserProfileToUI(user){
+      const udoc = await getDoc(doc(db,'users',user.uid));
+      const data = udoc.exists() ? udoc.data() : {};
+      profileNameEl.value = data.name || user.displayName || '';
+      if (data.avatar || user.photoURL){
+        avatarImgEl.src = data.avatar || user.photoURL; avatarImgEl.style.display='block'; avatarInitialEl.style.display='none';
+      } else {
+        avatarImgEl.style.display='none'; avatarInitialEl.style.display='block'; avatarInitialEl.textContent = (profileNameEl.value||'U').charAt(0).toUpperCase();
+      }
+    }
+
+    // ----- Helper fns -----
+    function escapeHtml(str){ return String(str||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+    function generateInitialAvatar(name){
+      const initial = (name||'U').charAt(0).toUpperCase();
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><rect rx='60' ry='60' width='100%' height='100%' fill='#e6eef8'/><text x='50%' y='55%' font-size='56' text-anchor='middle' fill='#0E4F8A' font-family='Arial' dominant-baseline='middle'>${initial}</text></svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    function debounce(fn, wait){ let t; return (...args)=> { clearTimeout(t); t = setTimeout(()=> fn(...args), wait); }; }
+
+    async function getUserName(uid){
+      const u = await getDoc(doc(db,'users',uid));
+      return u.exists() ? (u.data().name || u.data().email || '') : '';
+    }
+    async function getUserAvatar(uid){
+      const u = await getDoc(doc(db,'users',uid));
+      return u.exists() ? u.data().avatar || null : null;
+    }
+
+    // ----- Utilities to fetch users quickly (small cache) -----
+    const userCache = {};
+    async function fetchUser(uid){
+      if (userCache[uid]) return userCache[uid];
+      try {
+        const s = await getDoc(doc(db,'users',uid));
+        const d = s.exists() ? s.data() : null;
+        userCache[uid] = d;
+        return d;
+      } catch(e){ return null; }
+    }
+
+    // ----- Init: minimal UI state -----
+    function init(){
+      avatarInitialEl.textContent = 'U';
+      // nothing else; auth observer will start listeners
+    }
+    init();
+
+    // Expose for debug
+    window.__mr = { db, auth };
+  </script>
+
+</body>
+</html>
